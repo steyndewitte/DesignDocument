@@ -1,0 +1,146 @@
+/*
+ * Pastel design system — theme tokens.
+ *
+ * KEEP IN SYNC with registry.json (cssVars.light / cssVars.dark).
+ * Any palette change here must also be applied there, or consumers
+ * installing from the registry will get different colors.
+ *
+ * Palette (coolors): #FFA69E salmon · #FAF3DD cream · #B8F2E6 mint
+ *                    #AED9E0 light blue · #5E6472 Payne's gray
+ */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
+  --font-mono: var(--font-mono);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-heading: var(--font-sans);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  --radius: 0.625rem;
+  --background: oklch(0.964 0.03 92.3); /* #FAF3DD cream */
+  --foreground: oklch(0.349 0.024 268.6); /* #353A47 */
+  --card: oklch(0.984 0.015 94.2); /* #FDFAEF */
+  --card-foreground: oklch(0.349 0.024 268.6);
+  --popover: oklch(0.984 0.015 94.2);
+  --popover-foreground: oklch(0.349 0.024 268.6);
+  --primary: oklch(0.811 0.107 25.3); /* #FFA69E salmon */
+  --primary-foreground: oklch(0.286 0.021 269.4); /* #262A35 */
+  --secondary: oklch(0.918 0.061 180.8); /* #B8F2E6 mint */
+  --secondary-foreground: oklch(0.349 0.024 268.6);
+  --muted: oklch(0.933 0.03 94.4); /* #EFE9D3 */
+  --muted-foreground: oklch(0.503 0.023 267.1); /* #5E6472 Payne's gray */
+  --accent: oklch(0.857 0.046 208.5); /* #AED9E0 light blue */
+  --accent-foreground: oklch(0.349 0.024 268.6);
+  --destructive: oklch(0.53 0.153 31.1); /* #B3402F */
+  --destructive-foreground: oklch(0.964 0.03 92.3);
+  --border: oklch(0.892 0.037 91.7); /* #E4DBC0 */
+  --input: oklch(0.892 0.037 91.7);
+  --ring: oklch(0.618 0.14 27.7); /* #CC6055 */
+  --chart-1: oklch(0.811 0.107 25.3);
+  --chart-2: oklch(0.918 0.061 180.8);
+  --chart-3: oklch(0.857 0.046 208.5);
+  --chart-4: oklch(0.503 0.023 267.1);
+  --chart-5: oklch(0.53 0.153 31.1);
+  --sidebar: oklch(0.984 0.015 94.2);
+  --sidebar-foreground: oklch(0.349 0.024 268.6);
+  --sidebar-primary: oklch(0.811 0.107 25.3);
+  --sidebar-primary-foreground: oklch(0.286 0.021 269.4);
+  --sidebar-accent: oklch(0.918 0.061 180.8);
+  --sidebar-accent-foreground: oklch(0.349 0.024 268.6);
+  --sidebar-border: oklch(0.892 0.037 91.7);
+  --sidebar-ring: oklch(0.618 0.14 27.7);
+}
+
+.dark {
+  --background: oklch(0.274 0.023 270.4); /* #232733 */
+  --foreground: oklch(0.964 0.03 92.3); /* cream */
+  --card: oklch(0.314 0.024 268.5); /* #2C313E */
+  --card-foreground: oklch(0.964 0.03 92.3);
+  --popover: oklch(0.314 0.024 268.5);
+  --popover-foreground: oklch(0.964 0.03 92.3);
+  --primary: oklch(0.811 0.107 25.3); /* salmon */
+  --primary-foreground: oklch(0.286 0.021 269.4);
+  --secondary: oklch(0.372 0.027 267.9); /* #3A404F */
+  --secondary-foreground: oklch(0.964 0.03 92.3);
+  --muted: oklch(0.346 0.025 269.6); /* #343947 */
+  --muted-foreground: oklch(0.756 0.023 265.7); /* #A9B0BF */
+  --accent: oklch(0.39 0.036 217.8); /* #2E4A52 dark teal */
+  --accent-foreground: oklch(0.918 0.061 180.8); /* mint */
+  --destructive: oklch(0.55 0.153 30.5); /* #BA4636 */
+  --destructive-foreground: oklch(0.964 0.03 92.3);
+  --border: oklch(0.372 0.025 266.9); /* #3A404E */
+  --input: oklch(0.372 0.025 266.9);
+  --ring: oklch(0.811 0.107 25.3);
+  --chart-1: oklch(0.811 0.107 25.3);
+  --chart-2: oklch(0.918 0.061 180.8);
+  --chart-3: oklch(0.857 0.046 208.5);
+  --chart-4: oklch(0.964 0.03 92.3);
+  --chart-5: oklch(0.55 0.153 30.5);
+  --sidebar: oklch(0.314 0.024 268.5);
+  --sidebar-foreground: oklch(0.964 0.03 92.3);
+  --sidebar-primary: oklch(0.811 0.107 25.3);
+  --sidebar-primary-foreground: oklch(0.286 0.021 269.4);
+  --sidebar-accent: oklch(0.39 0.036 217.8);
+  --sidebar-accent-foreground: oklch(0.918 0.061 180.8);
+  --sidebar-border: oklch(0.372 0.025 266.9);
+  --sidebar-ring: oklch(0.811 0.107 25.3);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
