@@ -38,7 +38,7 @@ export function OverlaysSection() {
             <DialogHeader>
               <DialogTitle>Voorbeelddialoog</DialogTitle>
               <DialogDescription>
-                Zo ziet een dialoogvenster eruit in het pastel-thema.
+                Zo ziet een dialoogvenster eruit in het Evergreen-thema.
               </DialogDescription>
             </DialogHeader>
             <DialogFooter>

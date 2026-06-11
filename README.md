@@ -1,6 +1,6 @@
-# Pastel Design System
+# Evergreen Design System
 
-Een herbruikbaar design system op basis van [shadcn](https://ui.shadcn.com), zodat UI-elementen er in al je projecten hetzelfde uitzien.
+Een herbruikbaar design system op basis van [shadcn](https://ui.shadcn.com), zodat UI-elementen er in al je projecten hetzelfde uitzien. Warm en elegant: diep flessengroen op warme off-white en zand-neutralen, met Marcellus-koppen en Inter als interface-font.
 
 - **Demo:** https://steyndewitte.github.io/DesignDocument/
 - **Registry:** https://steyndewitte.github.io/DesignDocument/r/registry.json
@@ -9,13 +9,45 @@ Een herbruikbaar design system op basis van [shadcn](https://ui.shadcn.com), zod
 
 | Kleur | Hex | Rol |
 |---|---|---|
-| Zalmroze | `#FFA69E` | `primary` |
-| Crème | `#FAF3DD` | `background` (licht) / `foreground` (donker) |
-| Mintgroen | `#B8F2E6` | `secondary` |
-| Lichtblauw | `#AED9E0` | `accent` |
-| Payne's gray | `#5E6472` | `muted-foreground`, basis voor tekst- en dark-mode-kleuren |
+| Flessengroen | `#1F4D3F` | `primary`, `ring`, `accent-foreground` |
+| Warm off-white | `#FAF8F4` | `background` (licht) |
+| Wit | `#FFFFFF` | `card` / `popover` — kaarten liften via zachte schaduwen |
+| Zand | `#E8E2D6` | `secondary` |
+| Salie | `#DDE8E0` | `accent` (hover-vlakken) |
+| Warm bijna-zwart | `#292524` | `foreground` |
+| Terracotta-rood | `#A23E2A` | `destructive` |
 
-De pastelkleuren zijn te licht om tekst op te zetten; daarom dragen donkere afgeleiden van `#5E6472` de tekstkleuren. Alle kleurcombinaties zijn gecontroleerd op WCAG-contrast (minimaal AA). Er is een licht én een donker thema; dark mode werkt via de `dark`-class op `<html>`.
+Alle kleurcombinaties zijn gecontroleerd op WCAG-contrast (minimaal AA, meestal AAA). Er is een licht én een donker thema; dark mode gebruikt groen-getint charcoal (`#171A17`) met een lichtere groene `primary` (`#6FBF9C`) voor voldoende contrast, en werkt via de `dark`-class op `<html>`.
+
+## Typografie
+
+| Font | Rol | Token |
+|---|---|---|
+| [Marcellus](https://fonts.google.com/specimen/Marcellus) | Koppen (CardTitle, DialogTitle, `font-heading`) | `--font-heading` |
+| [Inter](https://fonts.google.com/specimen/Inter) | Body en UI | `--font-sans` |
+
+> **Let op:** Marcellus heeft maar één gewicht (400). Gebruik geen `font-medium`/`font-semibold` op elementen met de heading-font — de browser maakt daar lelijke faux-bold van. Gebruik `font-normal` met eventueel `tracking-wide`.
+
+De registry bevat `registry:font`-items (`font-inter`, `font-marcellus`) die door een recente shadcn CLI automatisch worden geïnstalleerd (via `@fontsource`). Werkt dat niet (oudere CLI), voeg dan zelf de fonts toe, óf via npm:
+
+```bash
+npm install @fontsource-variable/inter @fontsource/marcellus
+```
+
+```css
+@import "@fontsource-variable/inter";
+@import "@fontsource/marcellus";
+```
+
+…óf via een `<link>`-tag in je `index.html`:
+
+```html
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+```
+
+## Schaduwen
+
+Het thema definieert een warm-getinte schaduwschaal (`--shadow-2xs` t/m `--shadow-xl`) zodat elevatie niet koud-grijs oogt op de warme achtergrond. Kaarten gebruiken `shadow-sm`, dialogen `shadow-lg`, knoppen en invoervelden `shadow-xs`.
 
 ## Gebruiken in een project
 
@@ -59,21 +91,25 @@ Zet in `src/index.css`:
 @import "tailwindcss";
 ```
 
-Installeer daarna het volledige design system (thema + componenten) in één keer:
+Installeer daarna het volledige design system (thema + fonts + componenten) in één keer:
 
 ```bash
-npx shadcn@latest init https://steyndewitte.github.io/DesignDocument/r/pastel-style.json
+npx shadcn@latest init https://steyndewitte.github.io/DesignDocument/r/evergreen-style.json
 ```
 
 ### Alleen het thema (bestaand shadcn-project)
 
 ```bash
-npx shadcn@latest add https://steyndewitte.github.io/DesignDocument/r/pastel-theme.json
+npx shadcn@latest add https://steyndewitte.github.io/DesignDocument/r/evergreen-theme.json
 ```
+
+### Oude pastel-URL's (deprecated)
+
+De registry heette eerder "pastel". De oude URL's (`/r/pastel-style.json`, `/r/pastel-theme.json`) blijven werken als alias, maar leveren het nieuwe Evergreen-thema. Stap waar mogelijk over op de `evergreen-*` URL's; de aliassen verdwijnen op termijn.
 
 ### Extra componenten toevoegen
 
-Alle officiële shadcn-componenten nemen automatisch het pastel-thema over, omdat het thema alleen standaard-tokens gebruikt:
+Alle officiële shadcn-componenten nemen automatisch het Evergreen-thema over, omdat het thema alleen standaard-tokens gebruikt:
 
 ```bash
 npx shadcn@latest add accordion avatar calendar
@@ -88,16 +124,19 @@ Zet de class `dark` op het `<html>`-element om het donkere thema te activeren. Z
 ```bash
 npm install
 npm run dev              # demopagina op http://localhost:5173/DesignDocument/
-npm run registry:build   # genereert public/r/*.json uit registry.json
+npm run registry:build   # genereert public/r/*.json uit registry.json (+ pastel-aliassen)
 npm run build            # registry + demo-site naar dist/
 ```
 
 ### Kleuren aanpassen
 
-De themakleuren staan op **twee plekken** en moeten in sync blijven:
+De thematokens staan op **drie plekken** en moeten in sync blijven:
 
 1. `src/index.css` — gebruikt door de demopagina
-2. `registry.json` — gebruikt door consumers via de registry
+2. `registry.json`, item `evergreen-theme` (`cssVars`)
+3. `registry.json`, item `evergreen-style` (`cssVars`)
+
+Dat geldt ook voor de `cssVars.theme`-waarden (radius, fonts, schaduwen).
 
 ### Deploy
 

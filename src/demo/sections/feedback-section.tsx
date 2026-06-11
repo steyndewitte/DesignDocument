@@ -20,7 +20,7 @@ export function FeedbackSection() {
         <Alert>
           <AlertTitle>Let op</AlertTitle>
           <AlertDescription>
-            Dit is een standaard melding in het pastel-thema.
+            Dit is een standaard melding in het Evergreen-thema.
           </AlertDescription>
         </Alert>
         <Alert variant="destructive">

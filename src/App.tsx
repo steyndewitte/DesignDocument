@@ -14,11 +14,11 @@ function App() {
       <header className="bg-background/80 sticky top-0 z-10 border-b backdrop-blur">
         <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-3">
           <div>
-            <h1 className="font-heading text-lg font-semibold">
-              Pastel Design System
+            <h1 className="font-heading text-xl font-normal tracking-wide">
+              Evergreen Design System
             </h1>
             <p className="text-muted-foreground text-sm">
-              shadcn-componenten in het pastel-thema
+              shadcn-componenten in het Evergreen-thema
             </p>
           </div>
           <ThemeToggle />
